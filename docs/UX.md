@@ -1,92 +1,104 @@
-# UX-Spec: kurstool
+# UX-Spec: boerse-frankfurt
 
-Diese Datei ist die Vorlage für `docs/UX.md` in jedem neuen Repo. Sie wird vor der ersten Codezeile ausgefüllt. Alle Befehle sind so abtippbar, wie ein Mensch sie im Terminal eingibt. Beispielwerte (Tool `kurstool`, Kursnummern, Mails auf `.invalid`) werden durch die echten Werte des Projekts ersetzt.
-
-Ablauf beim Ausfüllen:
-
-1. Website live öffnen und die drei wichtigsten Aufgaben eines Menschen heraussuchen.
-2. Jede Aufgabe als Sitzung mitschreiben: Befehl, Eingabe, erwartete Ausgabe.
-3. Lesende Routen und alle Formularschritte der schreibenden Aktion ergänzen.
-4. Fixtures unter `tests/fixtures/ux/` ablegen.
-5. `python tests/harness/ux_check.py --spec-only` laufen lassen; erst bei grünem UX01 weiterbauen.
+Diese Datei beschreibt die wichtigsten Nutzer-Aufgaben von `boerse-frankfurt` als
+abtippbare Terminal-Sitzungen. Das Werkzeug ist read-only und braucht keinen Login.
+Alle Antworten der Sitzungen kommen im Test aus Fixtures unter `tests/fixtures/ux/`,
+die aus echten Live-Antworten der Börse-Frankfurt-API gekürzt wurden.
 
 ## Meta
 
-Das Meta-Objekt benennt den Befehlsnamen im PATH, den Installationsbefehl und alle Umgebungsvariablen. `base_url_env` ist Pflicht, sobald es Routen oder Formsteps gibt. `credential_env` führt dazu, dass das Tool einen `login`-Befehl haben muss.
+Das Tool spricht standardmäßig mit `https://api.boerse-frankfurt.de`. Für Tests und
+den Fake-Server überschreibt `BOERSE_FRANKFURT_BASE_URL` die Basis-URL. Es gibt
+keine Zugangsdaten (`credential_env` fehlt bewusst, UX09 entfällt).
 
 ```ux-meta
-{"tool": "kurstool",
- "install": "pipx install git+https://github.com/smlfg/kurstool-cli",
- "base_url_env": "KURSTOOL_BASE_URL",
- "env": {"KURSTOOL_STATUSGRUPPE": "studierende"},
- "credential_env": ["KURSTOOL_LOGIN_USER", "KURSTOOL_LOGIN_PASSWORD"]}
+{"tool": "boerse-frankfurt",
+ "install": "pipx install git+https://github.com/smlfg/boerse-frankfurt-cli",
+ "base_url_env": "BOERSE_FRANKFURT_BASE_URL",
+ "env": {}}
 ```
 
 ## Sitzungen
 
-Jede Sitzung ist eine Nutzer-Aufgabe. Es müssen mindestens drei sein, darunter Login, Suche per Name und eine schreibende Aktion. `$` ist ein Befehl, `>` eine Eingabe, `<` eine erwartete Ausgabe und `!` der erwartete Exit-Code. Der Installationsbefehl wird von der Harness durch eine lokale Installation in ein frisches venv ersetzt.
+### Installation und DAX-Aktien auflisten
 
-### Installation und Login
-
-Der Login fragt im Terminal interaktiv nach Benutzer und Passwort. Das Passwort wird nicht angezeigt und nicht gespeichert; die Sitzung landet im Schlüsselbund oder in einer Datei mit Rechten 0600. Die Zugangsdaten stammen aus einem Testkonto, nie aus echten Daten.
+Der Index wird kurz per Name angegeben (`dax`, `mdax`, `sdax`, `tecdax`,
+`eurostoxx50`). Die Ausgabe zeigt nummerierte Treffer mit Name, ISIN, WKN, Kurs und
+Tagesänderung in deutscher Schreibweise.
 
 ```ux-session
-$ pipx install git+https://github.com/smlfg/kurstool-cli
-< kurstool
-$ kurstool login
-< Benutzer:
-> max.mustermann@example.invalid
-< Passwort:
-> geheim
-< Login erfolgreich
+$ pipx install git+https://github.com/smlfg/boerse-frankfurt-cli
+< boerse-frankfurt
+$ boerse-frankfurt aktien --index dax --limit 5
+< 1) Siemens Energy AG (DE000ENER6Y0, WKN ENER6Y) | 132,64 EUR (+1,22 %)
+< 2) MTU Aero Engines AG (DE000A0D9PT0, WKN A0D9PT) | 319,60 EUR (+5,79 %)
+< 3) SAP SE (DE0007164600, WKN 716460) | 189,24 EUR (+1,09 %)
+< 4) Rheinmetall AG (DE0007030009, WKN 703000) | 791,80 EUR (+1,98 %)
+< 5) Infineon Technologies AG (DE0006231004, WKN 623100) | 51,10 EUR (+2,20 %)
 ! exit 0
 ```
 
-### Kurse nach Namen suchen
+### ETFs nach Name und TER filtern
 
-Der Suchbegriff ist positional. Die Ausgabe zeigt Namen und Kursnummer, damit ein Mensch ohne Nachschlagen weiterarbeiten kann.
+Der Suchbegriff ist positional. `--max-ter 0.25` bedeutet 0,25 % und wird
+clientseitig gegen jeden Treffer geprüft, bevor `--limit` greift.
 
 ```ux-session
-$ kurstool search volleyball
-< 1) Volleyball Anfänger (Kurs 32304)
-< 2) Volleyball Fortgeschritten (Kurs 32305)
+$ boerse-frankfurt etf "MSCI World" --max-ter 0.25 --limit 5
+< 1) iShares Core MSCI World UCITS ETF (IE00B4L5Y983, WKN A0RPWH) | TER 0,20 % | thesaurierend | iShares
+< 2) Xtrackers MSCI World UCITS ETF 1C (IE00BJ0KDQ92, WKN A1XB5U) | TER 0,19 % | thesaurierend | Xtrackers
+< 3) Xtrackers MSCI World UCITS ETF 1D (IE00BK1PV551, WKN A1XEY2) | TER 0,12 % | ausschüttend | Xtrackers
+< 4) Xtrackers MSCI World ESG UCITS ETF 1C (IE00BZ02LR44, WKN A2AQST) | TER 0,20 % | thesaurierend | Xtrackers
+< 5) Xtrackers MSCI World Information Technology UCITS ETF 1C (IE00BM67HT60, WKN A113FM) | TER 0,25 % | thesaurierend | Xtrackers
 ! exit 0
 ```
 
-### Kurs verbindlich buchen
+### Live-Kurs per Name abfragen
 
-Die schreibende Aktion zeigt zuerst Kurs, Ort und Preis. Danach fragt sie mit Default Nein. Erst nach `j` werden alle Formularschritte bis zur endgültigen Bestätigung gesendet. Bei `N` endet der Befehl ohne Request an einen Schritt ohne `before_confirm`.
+`kurs` löst Namen über die Aktien- und ETF-Suche auf und zeigt dann Kurs,
+Geld/Brief, Spread, Handelsstatus und Kurz-Performance. Bei mehrdeutigen Namen
+nennt das Tool die Kandidaten mit ISIN.
 
 ```ux-session
-$ kurstool book "Volleyball Anfänger"
-< Kurs: Volleyball Anfänger (32304)
-< Ort: Sporthalle Nord
-< Preis: 25,00 EUR
-< Buchung verbindlich? [j/N]
-> j
-< Buchung bestätigt
-< Bestätigungsnummer: KB-2026-0042
+$ boerse-frankfurt kurs SAP
+< SAP SE (DE0007164600) | Börse XETR | Handelsstatus: Continuous Trading
+< Letzter Kurs: 189,26 EUR (+1,10 % / +2,06 EUR)
+< Geld 189,20 x 98 | Brief 189,26 x 206 | Spread 0,06 EUR (0,03 %)
+< Performance 1M: +3,17 % | 1J: -9,24 %
+! exit 0
+```
+
+### Fundamentaldaten und Mehrjahres-Performance per Name abfragen
+
+`kennzahlen` zeigt Dividende, Rendite, KGV, Marktkapitalisierung, Beta,
+Volatilität und die Performance über 1M/3M/6M/1J/2J/3J.
+
+```ux-session
+$ boerse-frankfurt kennzahlen SAP
+< SAP SE (DE0007164600)
+< Dividende: 2,50 EUR (2025) | Rendite: 1,33 %
+< KGV: 32,13 | Marktkapitalisierung: 230,10 Mrd. EUR
+< Beta (250 Tage): 0,98 | Volatilität (250 Tage): 42,39 %
+< Performance: 1M +3,17 % | 3M +3,63 % | 6M +41,27 % | 1J -9,24 % | 2J -19,96 % | 3J +37,74 %
 ! exit 0
 ```
 
 ## Lesende Routen
 
-Hier stehen alle Routen, die die Sitzungen gegen den Fake-Server brauchen. `path` wird ohne Querystring exakt verglichen; `query_contains` ist optional. Der Login ist ein POST, löst aber keine Buchung aus und gehört deshalb zu den lesenden Routen. Die Antwortdateien liegen relativ zum Repo.
+Alle Requests der Sitzungen gegen den Fake-Server. Die Aktien-Suche wird auch für
+die Namensauflösung in `kurs SAP` und `kennzahlen SAP` verwendet; ihre Fixture
+enthält deshalb die fünf DAX-Titel inklusive SAP SE. Die ETF-Fixture enthält fünf
+echte MSCI-World-ETFs mit TER ≤ 0,25 % in Umsatz-Reihenfolge.
 
 ```ux-routes
-[{"method":"POST","path":"/login","response":"tests/fixtures/ux/login_erfolg.html","status":200,"content_type":"text/html; charset=utf-8"},
- {"method":"GET","path":"/kurse","query_contains":"volleyball","response":"tests/fixtures/ux/kurse.html","status":200,"content_type":"text/html; charset=utf-8"},
- {"method":"GET","path":"/kurse/32304","response":"tests/fixtures/ux/kurs_32304.html","status":200,"content_type":"text/html; charset=utf-8"}]
+[{"method":"POST","path":"/v1/search/equity_search","response":"tests/fixtures/ux/equity_search_dax.json","status":200,"content_type":"application/json"},
+ {"method":"POST","path":"/v1/search/etp_search","response":"tests/fixtures/ux/etp_search_msci_world.json","status":200,"content_type":"application/json"},
+ {"method":"GET","path":"/v1/data/quote_box/single","query_contains":"DE0007164600","response":"tests/fixtures/ux/quote_sap.json","status":200,"content_type":"application/json"},
+ {"method":"GET","path":"/v1/data/equity_key_data","query_contains":"DE0007164600","response":"tests/fixtures/ux/keydata_sap.json","status":200,"content_type":"application/json"},
+ {"method":"GET","path":"/v1/data/performance","query_contains":"DE0007164600","response":"tests/fixtures/ux/performance_sap.json","status":200,"content_type":"application/json"}]
 ```
 
 ## Formularschritte der schreibenden Aktion
 
-Die Liste enthält ALLE Requests in Reihenfolge, bis die Buchung endgültig bestätigt ist. `sends` nennt Feldnamen, die im Body vorkommen müssen; ein `*` am Ende erlaubt Präfix-Treffer. `before_confirm: true` ist nur für Schritte erlaubt, die vor der `[j/N]`-Frage laufen und nichts verbindlich auslösen, zum Beispiel das Öffnen des Formulars. `live: erkundet` heißt lesend auf der echten Seite gesehen, `live: synthetisch` heißt nachgebaut und als solches markiert.
-
-```ux-formsteps
-[{"id":"formular_oeffnen","method":"POST","path":"/buchen/32304","sends":["kurs_id"],"response":"tests/fixtures/ux/buchen_formular.html","before_confirm":true,"live":"erkundet"},
- {"id":"teilnehmerdaten","method":"POST","path":"/buchen/32304","sends":["vorname","nachname","email","statusgruppe"],"response":"tests/fixtures/ux/buchen_uebersicht.html","live":"synthetisch"},
- {"id":"verbindlich","method":"POST","path":"/buchen/32304","sends":["bestaetigungstoken"],"response":"tests/fixtures/ux/buchen_bestaetigt.html","final":true,"live":"synthetisch"}]
-```
-
-Der letzte Schritt trägt `"final": true`. Fehlt ein Schritt oder endet die Aktion nach dem ersten Request, meldet `ux_check.py` UX08 und `ux_session.py` bricht den Lauf ab. Beide Gates müssen grün sein, bevor der Build als fertig gilt.
+Es gibt keine schreibende Aktion: das Tool ist read-only, ohne Login und ohne
+Orders. Daher gibt es keinen `ux-formsteps`-Block.
