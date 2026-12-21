@@ -56,6 +56,56 @@ except ImportError:  # pragma: no cover - Paketimport
 
 PASS, FAIL, SKIP = "PASS", "FAIL", "SKIP"
 CRED_RE = re.compile(r"(PASS|PASSWORD|PASSWORT|TOKEN|SECRET|USER|LOGIN|EMAIL|MAIL)", re.I)
+
+
+def _is_credential_env(name: str, tool: str = "") -> bool:
+    """Credential-Verdacht für einen Env-Namen, ohne den Tool-Präfix mitzuprüfen.
+
+    Der Präfix (z. B. LIEFERENGPASS_ für das Tool `lieferengpass`) ist kein Hinweis
+    auf Zugangsdaten. Geprüft wird nur der Rest; LIEFERENGPASS_PASSWORD bleibt ein Treffer.
+    """
+    rest = name
+    base = re.sub(r"[^A-Za-z0-9]+", "_", tool).strip("_").upper()
+    if base:
+        for prefix in (f"{base}_CLI_", f"{base}_"):
+            if rest.upper().startswith(prefix) and len(rest) > len(prefix):
+                rest = rest[len(prefix):]
+                break
+    return bool(CRED_RE.search(rest))
+
+
+CONTACT_ONLY_RE = re.compile(r"^(?:.*_)?E?MAIL(?:_.*)?$", re.I)
+
+
+def _is_contact_only_env(name: str, tool: str = "") -> bool:
+    """E-Mail-Env ohne weiteres Credential-Wort (z. B. TEVIS_EMAIL als Profilfeld).
+
+    tevis-cli 07.12.: TEVIS_EMAIL ist nur die Kontaktadresse fürs Buchungsformular,
+    kein Zugang. Solche Namen zählen nur dann als Credential, wenn das Tool zusätzlich
+    ein echtes Secret (PASS/TOKEN/SECRET/USER/LOGIN-Env) oder getpass nutzt.
+    """
+    rest = name
+    base = re.sub(r"[^A-Za-z0-9]+", "_", tool).strip("_").upper()
+    if base:
+        for prefix in (f"{base}_CLI_", f"{base}_"):
+            if rest.upper().startswith(prefix) and len(rest) > len(prefix):
+                rest = rest[len(prefix):]
+                break
+    words = [m.group(1).upper() for m in CRED_RE.finditer(rest)]
+    return bool(words) and all(w in ("EMAIL", "MAIL") for w in words) and bool(CONTACT_ONLY_RE.match(rest))
+
+
+def _uses_getpass(repo: Path) -> bool:
+    src = repo / "src"
+    if not src.is_dir():
+        return False
+    for path in src.rglob("*.py"):
+        try:
+            if "getpass" in path.read_text(encoding="utf-8"):
+                return True
+        except OSError:
+            continue
+    return False
 ENV_LITERAL_RE = re.compile(r'["\']([A-Z][A-Z0-9_]{2,})["\']')
 TOOL_CALL_RE = re.compile(r'os\.environ\.get\(\s*["\']([^"\']+)["\']|os\.getenv\(\s*["\']([^"\']+)["\']|os\.environ\[\s*["\']([^"\']+)["\']\s*\]')
 CHECK_IDS = ["UX00", "UX01", "UX02", "UX03", "UX04", "UX05", "UX06", "UX07", "UX08", "UX09"]
@@ -244,7 +294,10 @@ def _check_ux01(rows: dict[str, CheckRow], spec: UxSpec) -> None:
 
 def _check_ux02(rows: dict[str, CheckRow], ctx: Context) -> None:
     source_names = _source_env_names(ctx.repo)
-    cred_source = sorted(name for name in source_names if CRED_RE.search(name))
+    cred_all = sorted(name for name in source_names if _is_credential_env(name, ctx.tool))
+    secret = [name for name in cred_all if not _is_contact_only_env(name, ctx.tool)]
+    # E-Mail allein (Profil-/Kontaktfeld) ist kein Zugang; zusammen mit Secret oder getpass schon.
+    cred_source = cred_all if (secret or _uses_getpass(ctx.repo)) else []
     meta_cred = [str(name) for name in (ctx.spec.meta or {}).get("credential_env", [])]
     if not cred_source and not meta_cred:
         _row(rows, "UX02", True, "keine Credential-Env-Variablen gefunden")
@@ -509,6 +562,14 @@ def _login_session(ctx: Context):
     return None
 
 
+def _requires_login(ctx: Context) -> bool:
+    if (ctx.spec.meta or {}).get("credential_env"):
+        return True
+    if "login" in ctx.subcommands:
+        return True
+    return _login_session(ctx) is not None
+
+
 def _check_ux09(rows: dict[str, CheckRow], ctx: Context) -> None:
     write_sessions = [
         session for session in ctx.spec.sessions if is_write_session(session)
@@ -520,23 +581,31 @@ def _check_ux09(rows: dict[str, CheckRow], ctx: Context) -> None:
     problems: list[str] = []
     details: list[str] = []
     login_session = _login_session(ctx)
+    requires_login = _requires_login(ctx)
+    skipped_a = not requires_login
     for session in write_sessions:
-        env_a = _fresh_env(ctx)
-        with _new_server(ctx) as server:
-            fresh = run_write_without_login(
-                ctx.spec, session, server, env_a, ctx.tool
+        if requires_login:
+            env_a = _fresh_env(ctx)
+            with _new_server(ctx) as server:
+                fresh = run_write_without_login(
+                    ctx.spec, session, server, env_a, ctx.tool
+                )
+            problems.extend(
+                f"(a) Sitzung {session.title!r}: {failure}"
+                for failure in fresh.fails
             )
-        problems.extend(
-            f"(a) Sitzung {session.title!r}: {failure}"
-            for failure in fresh.fails
-        )
-        details.append(
-            f"## {session.title} – UX09a\n"
-            + "\n".join(f"- {failure}" for failure in fresh.fails)
-            + "\n\n```text\n"
-            + _tail(fresh.transcript, 20)
-            + "\n```"
-        )
+            details.append(
+                f"## {session.title} – UX09a\n"
+                + "\n".join(f"- {failure}" for failure in fresh.fails)
+                + "\n\n```text\n"
+                + _tail(fresh.transcript, 20)
+                + "\n```"
+            )
+        else:
+            details.append(
+                f"## {session.title} – UX09a\n"
+                "- übersprungen: kein login-Befehl und keine credential_env"
+            )
 
         env_b = _fresh_env(ctx)
         if login_session is not None:
@@ -561,13 +630,17 @@ def _check_ux09(rows: dict[str, CheckRow], ctx: Context) -> None:
     if problems:
         _row(rows, "UX09", False, "; ".join(problems), "\n\n".join(details))
     else:
-        _row(
-            rows,
-            "UX09",
-            True,
-            f"{len(write_sessions)} schreibende Sitzung(en): Voraussetzungen vor "
-            "[j/N] und Login-Felder vollständig",
-        )
+        if skipped_a:
+            befund = (
+                f"{len(write_sessions)} schreibende Sitzung(en): kein Login "
+                "vorausgesetzt, (a) übersprungen; Formfelder vollständig"
+            )
+        else:
+            befund = (
+                f"{len(write_sessions)} schreibende Sitzung(en): Voraussetzungen vor "
+                "[j/N] und Login-Felder vollständig"
+            )
+        _row(rows, "UX09", True, befund, "\n\n".join(details))
 
 
 def _check_ux00(rows: dict[str, CheckRow], ctx: Context) -> None:
