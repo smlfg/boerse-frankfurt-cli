@@ -22,7 +22,7 @@ def test_session_installation_und_dax_aktien():
     for line in expected:
         assert line in text, f"Fehlt: {line}\nAusgabe:\n{text}"
     assert "Traceback (most recent call last)" not in text
-    assert any(req["path"] == "/v1/search/equity_search" for req in server.requests)
+    assert any(req.path == "/v1/search/equity_search" for req in server.requests)
 
 
 def test_session_etf_msci_world_mit_max_ter():
@@ -43,7 +43,7 @@ def test_session_etf_msci_world_mit_max_ter():
     for line in expected:
         assert line in text, f"Fehlt: {line}\nAusgabe:\n{text}"
     assert "Traceback (most recent call last)" not in text
-    assert any(req["path"] == "/v1/search/etp_search" for req in server.requests)
+    assert any(req.path == "/v1/search/etp_search" for req in server.requests)
 
 
 def test_session_live_kurs_sap():
@@ -60,7 +60,7 @@ def test_session_live_kurs_sap():
     for line in expected:
         assert line in text, f"Fehlt: {line}\nAusgabe:\n{text}"
     assert "Traceback (most recent call last)" not in text
-    paths = [req["path"] for req in server.requests]
+    paths = [req.path for req in server.requests]
     assert "/v1/search/equity_search" in paths
     assert "/v1/data/quote_box/single" in paths
     assert "/v1/data/performance" in paths
@@ -81,6 +81,6 @@ def test_session_kennzahlen_sap():
     for line in expected:
         assert line in text, f"Fehlt: {line}\nAusgabe:\n{text}"
     assert "Traceback (most recent call last)" not in text
-    paths = [req["path"] for req in server.requests]
+    paths = [req.path for req in server.requests]
     assert "/v1/data/equity_key_data" in paths
     assert "/v1/data/performance" in paths
