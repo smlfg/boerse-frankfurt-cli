@@ -28,7 +28,6 @@ Tagesänderung in deutscher Schreibweise.
 
 ```ux-session
 $ pipx install git+https://github.com/smlfg/boerse-frankfurt-cli
-< boerse-frankfurt
 $ boerse-frankfurt aktien --index dax --limit 5
 < 1) Siemens Energy AG (DE000ENER6Y0, WKN ENER6Y) | 132,64 EUR (+1,22 %)
 < 2) MTU Aero Engines AG (DE000A0D9PT0, WKN A0D9PT) | 319,60 EUR (+5,79 %)
