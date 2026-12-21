@@ -1,34 +1,36 @@
-# cli-mcp-template
-Project template for CLIs and MCP servers with the shared test suite
+# boerse-frankfurt
 
-> **Hinweis:** Die Fabrik, die aus dieser Vorlage Werkzeuge baut (Workflow, UX-Gate, Pipeline), liegt jetzt in [smlfg/software-factory](https://github.com/smlfg/software-factory). Die Vorlage selbst bleibt vorerst hier.
+Offizielle Börse-Frankfurt- und Xetra-Daten im Terminal: Aktien, ETFs/ETPs,
+Live-Kurse mit Orderbuch-Quote, Fundamentaldaten, Mehrjahres-Performance und
+Watch. Read-only, ohne Login, ohne Orders.
 
-## Schritt 0: UX-Spec zuerst
+## Schnellstart
 
-Der komplette Ablauf steht in [agent-learnings/WORKFLOW.md](https://github.com/smlfg/agent-learnings/blob/main/WORKFLOW.md).
+```bash
+pipx install git+https://github.com/smlfg/boerse-frankfurt-cli
+boerse-frankfurt aktien --index dax --limit 5
+boerse-frankfurt etf "MSCI World" --max-ter 0.25 --limit 5
+boerse-frankfurt kurs SAP
+boerse-frankfurt kennzahlen SAP
+```
 
-1. Vor jeder Codezeile `docs/UX.md` ausfüllen (Vorlage liegt hier): die 3 wichtigsten Nutzer-Aufgaben als abtippbare Terminal-Sitzungen (pipx-Installation, `<tool> login`, Suche per Name, schreibende Aktion bis zur letzten Seite mit `[j/N]`), dazu alle live erkundeten Formularschritte und Fixtures unter `tests/fixtures/ux/`.
-2. Spec prüfen: `python3 tests/harness/ux_spec.py docs/UX.md`
-3. Gate nach dem Bau (beide müssen grün sein, sonst ist der Build nicht fertig):
-   - `python3 tests/harness/ux_check.py .` (UX-Lint UX01–UX08)
-   - `python3 tests/harness/ux_session.py .` (spielt die Sitzungen im Pseudo-Terminal gegen einen Fake-Server durch und prüft, dass ALLE Formularschritte gesendet werden)
+Die Installation landet mit dem Befehl `boerse-frankfurt` im PATH. Beim ersten
+Aufruf ist kein Login nötig; alle Abfragen sind lesend.
 
-`tests/harness/` wird unverändert aus agent-learnings übernommen.
+## Befehle
 
-## Pflichtregel: Bedienbarkeit für Menschen
+- `boerse-frankfurt aktien [SUCHE] [--index dax|mdax|sdax|tecdax|eurostoxx50] [--land DE] [--min-dividende PCT] [--sort umsatz|kurs|aenderung|dividende|kgv] [--limit N]`
+- `boerse-frankfurt etf [SUCHE] [--typ ETF|ETC|ETN] [--anbieter NAME] [--ausschuettung ausschuettend|thesaurierend] [--max-ter PCT] [--sort umsatz|volumen|ter|aenderung] [--limit N]`
+- `boerse-frankfurt kurs <NAME_ODER_ISIN> [--boerse XETR|XFRA]`
+- `boerse-frankfurt kennzahlen <NAME_ODER_ISIN> [--boerse XETR|XFRA]`
+- `boerse-frankfurt watch [add/list/check/remove]`
+- `boerse-frankfurt config [show/set/reset]`
 
-Jede CLI muss für Menschen bedienbar sein: `login`-Kommando statt nur Env, Namen statt IDs, interaktive Bestätigung im TTY, `--confirm` nur für Agenten, README-Schnellstart.
+Globales `--json` funktioniert vor oder nach dem Unterkommando. Die Basis-URL
+lässt sich über `BOERSE_FRANKFURT_BASE_URL` überschreiben (Standard:
+`https://api.boerse-frankfurt.de`).
 
-- `login` fragt im Terminal interaktiv (Passwort per getpass) und speichert im Schlüsselbund oder in einer Config-Datei mit 0600; dazu `logout` und `whoami`/`status` ohne Passwort-Ausgabe. Env-Variablen überschreiben die Config (für Agenten).
-- Namen/Freitext positional (`tool book volleyball`, `tool search fahrrad`); mehrere Treffer → nummerierte Auswahl im TTY, ohne TTY Liste + Exit Usage.
-- Schreibende Aktionen: im TTY „… verbindlich? [j/N]“; `--confirm`/`--yes` nur für Agenten; ohne TTY und ohne Flag kein Request.
-- Terminal-Ausgabe lesbar; JSON mit `--json` oder wenn stdout kein Terminal ist.
-- Fehler nennen den nächsten Schritt, keine Tracebacks bei EOF/Strg+C/fehlender optionaler Abhängigkeit.
-- README beginnt mit „Schnellstart“: `pipx install git+https://github.com/smlfg/<repo>`, Login, ein typischer Befehl.
+## UX-Spec und Tests
 
-### Pflicht-QA-Prüfpunkt „Bedienbarkeit für Menschen“
-
-1. Frisch per `pipx install git+…` installieren, Befehl direkt im PATH aufrufen.
-2. Haupt-Use-Case nur mit `--help` im Pseudo-Terminal (`script -qc "…" /dev/null`) durchspielen: `login` interaktiv, Suche per Name, Bestätigungsfrage mit „N“ → nichts gesendet.
-3. Ohne Login: Fehlermeldung nennt `tool login`.
-4. FAIL, wenn eine Kernaktion nur über Env-Variablen, interne IDs oder `--confirm` erreichbar ist.
+Die wichtigsten Nutzer-Aufgaben stehen als abtippbare Sitzungen in
+[docs/UX.md](docs/UX.md). Das UX-Gate liegt unverändert unter `tests/harness/`.
