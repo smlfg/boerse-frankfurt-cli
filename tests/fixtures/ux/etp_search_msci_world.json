@@ -1,0 +1,301 @@
+{
+  "data": [
+    {
+      "isin": "IE00B4L5Y983",
+      "slug": "ishares-core-msci-world-ucits-etf",
+      "wkn": "A0RPWH",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI World Index",
+          "translations": {}
+        },
+        "issuer": "iShares",
+        "replicationMethod": {
+          "originalValue": "Optimised",
+          "translations": {
+            "de": "Optimiert",
+            "en": "Optimised"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "iShares Core MSCI World UCITS ETF",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 129546400000.0,
+        "changeToPrevDay": 0.39,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:30:40.88+01:00",
+        "lastPrice": 130.66,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.002,
+        "tradingCurrency": "EUR",
+        "turnover": 7957982.115,
+        "xetraLiquidityMeasure": 2.51
+      },
+      "performance": {
+        "performance1Year": 17.759452030102292,
+        "performance3Month": 1.621621621621628,
+        "performance3Year": 59.83265645642705,
+        "performance6Month": 4.691318456792588,
+        "weeks52High": 132.41,
+        "weeks52Low": 107.205
+      }
+    },
+    {
+      "isin": "IE00BJ0KDQ92",
+      "slug": "xtrackers-msci-world-ucits-etf-1c",
+      "wkn": "A1XB5U",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI World Index",
+          "translations": {}
+        },
+        "issuer": "Xtrackers",
+        "replicationMethod": {
+          "originalValue": "Optimised",
+          "translations": {
+            "de": "Optimiert",
+            "en": "Optimised"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Xtrackers MSCI World UCITS ETF 1C",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 22205580000.0,
+        "changeToPrevDay": 0.41,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:30:21.52+01:00",
+        "lastPrice": 142.975,
+        "lastPriceIndicator": "R",
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.0019,
+        "tradingCurrency": "EUR",
+        "turnover": 6415628.29,
+        "xetraLiquidityMeasure": 3.66
+      },
+      "performance": {
+        "performance1Year": 17.873778803742933,
+        "performance3Month": 1.6169154228855762,
+        "performance3Year": 59.93802716065953,
+        "performance6Month": 4.6822375164738474,
+        "weeks52High": 144.935,
+        "weeks52Low": 117.245
+      }
+    },
+    {
+      "isin": "IE00BK1PV551",
+      "slug": "xtrackers-msci-world-ucits-etf-1d",
+      "wkn": "A1XEY2",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI World Index",
+          "translations": {}
+        },
+        "issuer": "Xtrackers",
+        "replicationMethod": {
+          "originalValue": "Optimised",
+          "translations": {
+            "de": "Optimiert",
+            "en": "Optimised"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Distributing",
+          "translations": {
+            "de": "Ausschüttend",
+            "en": "Distributing"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Xtrackers MSCI World UCITS ETF 1D",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 4701280000.0,
+        "changeToPrevDay": 0.44,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:20:23.03+01:00",
+        "lastPrice": 117.525,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.0012,
+        "tradingCurrency": "EUR",
+        "turnover": 1520688.95,
+        "xetraLiquidityMeasure": 4.59
+      },
+      "performance": {
+        "performance1Year": 17.895900502982386,
+        "performance3Month": 1.6520347705747618,
+        "performance3Year": 60.12671162885757,
+        "performance6Month": 4.735721096862169,
+        "weeks52High": 119.04,
+        "weeks52Low": 96.347
+      }
+    },
+    {
+      "isin": "IE00BZ02LR44",
+      "slug": "xtrackers-msci-world-esg-ucits-etf-1c",
+      "wkn": "A2AQST",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI World Low Carbon SRI Selection Index",
+          "translations": {}
+        },
+        "issuer": "Xtrackers",
+        "replicationMethod": {
+          "originalValue": "Full Replication",
+          "translations": {
+            "de": "Volle Replizierung",
+            "en": "Full replication"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Xtrackers MSCI World ESG UCITS ETF 1C",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 4820850000.0,
+        "changeToPrevDay": 0.61,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:26:51.83+01:00",
+        "lastPrice": 49.45,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 8",
+        "totalExpenseRatio": 0.002,
+        "tradingCurrency": "EUR",
+        "turnover": 1035884.36,
+        "xetraLiquidityMeasure": 10.3
+      },
+      "performance": {
+        "performance1Year": 12.4246902353075,
+        "performance3Month": -1.0604241696678554,
+        "performance3Year": 52.22410343235341,
+        "performance6Month": 3.3869956094501457,
+        "weeks52High": 51.57,
+        "weeks52Low": 40.515
+      }
+    },
+    {
+      "isin": "IE00BM67HT60",
+      "slug": "xtrackers-msci-world-information-technology-ucits-etf-1c",
+      "wkn": "A113FM",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI World Information Technology Index",
+          "translations": {}
+        },
+        "issuer": "Xtrackers",
+        "replicationMethod": {
+          "originalValue": "Full Replication",
+          "translations": {
+            "de": "Volle Replizierung",
+            "en": "Full replication"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Xtrackers MSCI World Information Technology UCITS ETF 1C",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 5353770000.0,
+        "changeToPrevDay": 1.41,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:26:16.11+01:00",
+        "lastPrice": 122.42,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.0025,
+        "tradingCurrency": "EUR",
+        "turnover": 707088.34,
+        "xetraLiquidityMeasure": 10.89
+      },
+      "performance": {
+        "performance1Year": 23.047542466579564,
+        "performance3Month": -5.960977108618839,
+        "performance3Year": 88.59959944538593,
+        "performance6Month": -2.640369015428657,
+        "weeks52High": 139.82,
+        "weeks52Low": 89.74
+      }
+    }
+  ],
+  "recordsFiltered": 5,
+  "recordsTotal": 5
+}

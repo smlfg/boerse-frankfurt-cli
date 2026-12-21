@@ -1,0 +1,225 @@
+{
+  "data": [
+    {
+      "isin": "DE000ENER6Y0",
+      "keyData": {
+        "dividendPerShare": 2.3,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 1.75,
+        "earningsPerShareBasic": 4.39,
+        "earningsPerShareGross": 6.33,
+        "marketCapitalisation": 111503000000.0,
+        "priceBookRatio": 10.96,
+        "priceEarningsRatio": 29.88
+      },
+      "name": {
+        "originalValue": "Siemens Energy AG",
+        "translations": {
+          "de": "Siemens Energy AG",
+          "en": "Siemens Energy AG"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 1.22,
+        "dateTimeLastPrice": "2026-12-21T08:30:10Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 132.64,
+        "tradingUnitsToday": 205143,
+        "turnover": 27379377.0
+      },
+      "performance": {
+        "performance1Year": 9.06,
+        "performance3Month": -8.47,
+        "performance3Year": 1047.96,
+        "performance6Month": -22.42,
+        "weeks52High": 191.66,
+        "weeks52Low": 110.92
+      },
+      "slug": "siemens-energy-ag",
+      "sustainability": {
+        "esgRiskScore": null,
+        "industryAverage": null
+      },
+      "wkn": "ENER6Y"
+    },
+    {
+      "isin": "DE000A0D9PT0",
+      "keyData": {
+        "dividendPerShare": 3.6,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 1.17,
+        "earningsPerShareBasic": 18.88,
+        "earningsPerShareGross": 25.32,
+        "marketCapitalisation": 16518024000.0,
+        "priceBookRatio": 4.43,
+        "priceEarningsRatio": 16.23
+      },
+      "name": {
+        "originalValue": "MTU Aero Engines AG",
+        "translations": {
+          "de": "MTU Aero Engines AG",
+          "en": "MTU Aero Engines AG"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 5.79,
+        "dateTimeLastPrice": "2026-12-21T08:30:11Z",
+        "exchange": "XETR",
+        "indicator": "R",
+        "lastPrice": 319.6,
+        "tradingUnitsToday": 83995,
+        "turnover": 26466805.45
+      },
+      "performance": {
+        "performance1Year": -15.97,
+        "performance3Month": -13.74,
+        "performance3Year": 55.6,
+        "performance6Month": -9.22,
+        "weeks52High": 404.8,
+        "weeks52Low": 265.2
+      },
+      "slug": "mtu-aero-engines-ag",
+      "sustainability": {
+        "esgRiskScore": 93.3,
+        "industryAverage": 93.57
+      },
+      "wkn": "A0D9PT"
+    },
+    {
+      "isin": "DE0007164600",
+      "keyData": {
+        "dividendPerShare": 2.5,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 1.33,
+        "earningsPerShareBasic": 5.83,
+        "earningsPerShareGross": 8.8,
+        "marketCapitalisation": 230098050000.0,
+        "priceBookRatio": 5.46,
+        "priceEarningsRatio": 32.13
+      },
+      "name": {
+        "originalValue": "SAP SE",
+        "translations": {
+          "de": "SAP SE",
+          "en": "SAP SE"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 1.09,
+        "dateTimeLastPrice": "2026-12-21T08:30:13Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 189.24,
+        "tradingUnitsToday": 127368,
+        "turnover": 24000436.28
+      },
+      "performance": {
+        "performance1Year": -10.34,
+        "performance3Month": 2.37,
+        "performance3Year": 36.07,
+        "performance6Month": 39.56,
+        "weeks52High": 219.65,
+        "weeks52Low": 127.5
+      },
+      "slug": "sap-se",
+      "sustainability": {
+        "esgRiskScore": 36.86,
+        "industryAverage": 97.48
+      },
+      "wkn": "716460"
+    },
+    {
+      "isin": "DE0007030009",
+      "keyData": {
+        "dividendPerShare": 11.5,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 1.47,
+        "earningsPerShareBasic": 15.13,
+        "earningsPerShareGross": 34.26,
+        "marketCapitalisation": 36486842000.0,
+        "priceBookRatio": 14.29,
+        "priceEarningsRatio": 51.54
+      },
+      "name": {
+        "originalValue": "Rheinmetall AG",
+        "translations": {
+          "de": "Rheinmetall AG",
+          "en": "Rheinmetall AG"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 1.98,
+        "dateTimeLastPrice": "2026-12-21T08:30:06Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 791.8,
+        "tradingUnitsToday": 29106,
+        "turnover": 22940210.25
+      },
+      "performance": {
+        "performance1Year": -50.21,
+        "performance3Month": -23.17,
+        "performance3Year": 171.28,
+        "performance6Month": -35.44,
+        "weeks52High": 1966.0,
+        "weeks52Low": 692.3
+      },
+      "slug": "rheinmetall-ag",
+      "sustainability": {
+        "esgRiskScore": 15.79,
+        "industryAverage": 45.62
+      },
+      "wkn": "703000"
+    },
+    {
+      "isin": "DE0006231004",
+      "keyData": {
+        "dividendPerShare": 0.38,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 0.76,
+        "earningsPerShareBasic": 1.16,
+        "earningsPerShareGross": 1.51,
+        "marketCapitalisation": 65452710400.0,
+        "priceBookRatio": 4.17,
+        "priceEarningsRatio": 43.21
+      },
+      "name": {
+        "originalValue": "Infineon Technologies AG",
+        "translations": {
+          "de": "Infineon Technologies AG",
+          "en": "Infineon Technologies AG"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 2.2,
+        "dateTimeLastPrice": "2026-12-21T08:30:01Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 51.1,
+        "tradingUnitsToday": 351274,
+        "turnover": 17980807.69
+      },
+      "performance": {
+        "performance1Year": 39.63,
+        "performance3Month": -14.22,
+        "performance3Year": 32.05,
+        "performance6Month": -39.0,
+        "weeks52High": 88.83,
+        "weeks52Low": 35.78
+      },
+      "slug": "infineon-technologies-ag",
+      "sustainability": {
+        "esgRiskScore": 73.81,
+        "industryAverage": 90.12
+      },
+      "wkn": "623100"
+    }
+  ],
+  "recordsTotal": 5
+}
