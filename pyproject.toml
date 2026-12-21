@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boerse-frankfurt"
+version = "0.1.0"
+description = "Offizielle Boerse-Frankfurt- und Xetra-Daten im Terminal (read-only)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "smlfg", email = "186922365+smlfg@users.noreply.github.com" }]
+keywords = ["boerse", "frankfurt", "xetra", "aktien", "etf", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = []
+
+[project.scripts]
+boerse-frankfurt = "boerse_frankfurt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
