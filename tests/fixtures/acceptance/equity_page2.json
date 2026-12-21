@@ -1,0 +1,225 @@
+{
+  "data": [
+    {
+      "isin": "DE0007236101",
+      "keyData": {
+        "dividendPerShare": 5.5,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 2.14,
+        "earningsPerShareBasic": 10.85,
+        "earningsPerShareGross": 16.34,
+        "marketCapitalisation": 200583000000.0,
+        "priceBookRatio": 3.06,
+        "priceEarningsRatio": 23.64
+      },
+      "name": {
+        "originalValue": "Siemens AG",
+        "translations": {
+          "de": "Siemens AG",
+          "en": "Siemens AG"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 1.74,
+        "dateTimeLastPrice": "2026-12-21T08:30:59Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 260.2,
+        "tradingUnitsToday": 62991,
+        "turnover": 16412036.63
+      },
+      "performance": {
+        "performance1Year": 8.37,
+        "performance3Month": -6.49,
+        "performance3Year": 51.8,
+        "performance6Month": -6.83,
+        "weeks52High": 291.7,
+        "weeks52Low": 198.0
+      },
+      "slug": "siemens-ag",
+      "sustainability": {
+        "esgRiskScore": 71.22,
+        "industryAverage": 41.07
+      },
+      "wkn": "723610"
+    },
+    {
+      "isin": "DE0005557508",
+      "keyData": {
+        "dividendPerShare": 1.0,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 3.57,
+        "earningsPerShareBasic": 1.96,
+        "earningsPerShareGross": 4.03,
+        "marketCapitalisation": 135793840000.0,
+        "priceBookRatio": 2.15,
+        "priceEarningsRatio": 14.29
+      },
+      "name": {
+        "originalValue": "Deutsche Telekom AG",
+        "translations": {
+          "de": "Deutsche Telekom AG",
+          "en": "Deutsche Telekom AG"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 0.82,
+        "dateTimeLastPrice": "2026-12-21T08:30:57Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 28.18,
+        "tradingUnitsToday": 372157,
+        "turnover": 10470141.29
+      },
+      "performance": {
+        "performance1Year": 2.08,
+        "performance3Month": 2.42,
+        "performance3Year": 29.07,
+        "performance6Month": 5.08,
+        "weeks52High": 34.36,
+        "weeks52Low": 23.53
+      },
+      "slug": "deutsche-telekom-ag",
+      "sustainability": {
+        "esgRiskScore": 97.94,
+        "industryAverage": 84.48
+      },
+      "wkn": "555750"
+    },
+    {
+      "isin": "DE0008404005",
+      "keyData": {
+        "dividendPerShare": 17.1,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 3.71,
+        "earningsPerShareBasic": 28.32,
+        "earningsPerShareGross": 40.66,
+        "marketCapitalisation": 172679455000.0,
+        "priceBookRatio": 2.37,
+        "priceEarningsRatio": 16.3
+      },
+      "name": {
+        "originalValue": "Allianz SE",
+        "translations": {
+          "de": "Allianz SE",
+          "en": "Allianz SE"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 0.17,
+        "dateTimeLastPrice": "2026-12-21T08:30:30Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 463.9,
+        "tradingUnitsToday": 20717,
+        "turnover": 9602247.85
+      },
+      "performance": {
+        "performance1Year": 18.9,
+        "performance3Month": 4.04,
+        "performance3Year": 91.64,
+        "performance6Month": 15.66,
+        "weeks52High": 479.1,
+        "weeks52Low": 338.8
+      },
+      "slug": "allianz-se",
+      "sustainability": {
+        "esgRiskScore": 96.49,
+        "industryAverage": 94.1
+      },
+      "wkn": "840400"
+    },
+    {
+      "isin": "DE0005140008",
+      "keyData": {
+        "dividendPerShare": 1.0,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 3.42,
+        "earningsPerShareBasic": 3.63,
+        "earningsPerShareGross": 5.11,
+        "marketCapitalisation": 54324758000.0,
+        "priceBookRatio": 0.94,
+        "priceEarningsRatio": 8.05
+      },
+      "name": {
+        "originalValue": "Deutsche Bank AG",
+        "translations": {
+          "de": "Deutsche Bank AG",
+          "en": "Deutsche Bank AG"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": 0.56,
+        "dateTimeLastPrice": "2026-12-21T08:30:25Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 29.44,
+        "tradingUnitsToday": 312971,
+        "turnover": 9207117.03
+      },
+      "performance": {
+        "performance1Year": -11.22,
+        "performance3Month": -11.83,
+        "performance3Year": 138.24,
+        "performance6Month": -5.96,
+        "weeks52High": 35.85,
+        "weeks52Low": 23.82
+      },
+      "slug": "deutsche-bank-ag",
+      "sustainability": {
+        "esgRiskScore": 42.18,
+        "industryAverage": 73.86
+      },
+      "wkn": "514000"
+    },
+    {
+      "isin": "DE0008430026",
+      "keyData": {
+        "dividendPerShare": 24.0,
+        "dividendPerShareExtra": null,
+        "dividendRatio": null,
+        "dividendYield": 4.17,
+        "earningsPerShareBasic": 46.83,
+        "earningsPerShareGross": 67.43,
+        "marketCapitalisation": 73109326000.0,
+        "priceBookRatio": 2.16,
+        "priceEarningsRatio": 12.3
+      },
+      "name": {
+        "originalValue": "Münchener Rück AG",
+        "translations": {
+          "de": "Münchener Rück AG",
+          "en": "Münchener Rück AG"
+        }
+      },
+      "overview": {
+        "changeToPrevDay": -0.83,
+        "dateTimeLastPrice": "2026-12-21T08:30:55Z",
+        "exchange": "XETR",
+        "indicator": null,
+        "lastPrice": 573.4,
+        "tradingUnitsToday": 11673,
+        "turnover": 6709274.4
+      },
+      "performance": {
+        "performance1Year": 4.03,
+        "performance3Month": 13.64,
+        "performance3Year": 52.48,
+        "performance6Month": 22.76,
+        "weeks52High": 602.8,
+        "weeks52Low": 437.4
+      },
+      "slug": "muenchener-rueck-ag",
+      "sustainability": {
+        "esgRiskScore": 97.81,
+        "industryAverage": 89.65
+      },
+      "wkn": "843002"
+    }
+  ],
+  "recordsTotal": 10
+}

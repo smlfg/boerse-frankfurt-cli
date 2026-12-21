@@ -1,0 +1,301 @@
+{
+  "data": [
+    {
+      "isin": "DE0005933956",
+      "slug": "ishares-core-euro-stoxx-50-ucits-etf-de",
+      "wkn": "593395",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "EURO STOXX 50 Index",
+          "translations": {
+            "others": "EURO STOXX 50 (Performance)"
+          }
+        },
+        "issuer": "iShares",
+        "replicationMethod": {
+          "originalValue": "Full Replication",
+          "translations": {
+            "de": "Volle Replizierung",
+            "en": "Full replication"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Distributing",
+          "translations": {
+            "de": "Ausschüttend",
+            "en": "Distributing"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "iShares Core EURO STOXX 50 UCITS ETF (DE)",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 10445930000.0,
+        "changeToPrevDay": 0.39,
+        "currency": {
+          "originalValue": "EUR",
+          "translations": {
+            "others": "Euro"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:25:56.69+01:00",
+        "lastPrice": 62.04,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.001,
+        "tradingCurrency": "EUR",
+        "turnover": 51438089.39,
+        "xetraLiquidityMeasure": 3.73
+      },
+      "performance": {
+        "performance1Year": 9.543375044804366,
+        "performance3Month": -2.328437160534642,
+        "performance3Year": 47.68967076915753,
+        "performance6Month": -1.7404484398682911,
+        "weeks52High": 66.088,
+        "weeks52Low": 53.05
+      }
+    },
+    {
+      "isin": "IE00B4L5Y983",
+      "slug": "ishares-core-msci-world-ucits-etf",
+      "wkn": "A0RPWH",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI World Index",
+          "translations": {}
+        },
+        "issuer": "iShares",
+        "replicationMethod": {
+          "originalValue": "Optimised",
+          "translations": {
+            "de": "Optimiert",
+            "en": "Optimised"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "iShares Core MSCI World UCITS ETF",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 129546400000.0,
+        "changeToPrevDay": 0.39,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:30:40.88+01:00",
+        "lastPrice": 130.66,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.002,
+        "tradingCurrency": "EUR",
+        "turnover": 7957982.115,
+        "xetraLiquidityMeasure": 2.51
+      },
+      "performance": {
+        "performance1Year": 17.759452030102292,
+        "performance3Month": 1.621621621621628,
+        "performance3Year": 59.83265645642705,
+        "performance6Month": 4.691318456792588,
+        "weeks52High": 132.41,
+        "weeks52Low": 107.205
+      }
+    },
+    {
+      "isin": "LU0290358497",
+      "slug": "xtrackers-ii-eur-overnight-rate-swap-ucits-etf-1c",
+      "wkn": "DBX0AN",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "Solactive EUR STR + 8.5 Daily Index",
+          "translations": {}
+        },
+        "issuer": "Xtrackers",
+        "replicationMethod": {
+          "originalValue": "Swap-based",
+          "translations": {
+            "de": "Swap-basiert",
+            "en": "Swap-based"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 24175440000.0,
+        "changeToPrevDay": 0.0,
+        "currency": {
+          "originalValue": "EUR",
+          "translations": {
+            "others": "Euro"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:30:45.6+01:00",
+        "lastPrice": 151.179,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.001,
+        "tradingCurrency": "EUR",
+        "turnover": 6548458.902,
+        "xetraLiquidityMeasure": 0.81
+      },
+      "performance": {
+        "performance1Year": 2.18249408583982,
+        "performance3Month": 0.6249999999999952,
+        "performance3Year": 8.398462707756723,
+        "performance6Month": 1.1684166148039652,
+        "weeks52High": 151.19,
+        "weeks52Low": 147.953
+      }
+    },
+    {
+      "isin": "IE00BJ0KDQ92",
+      "slug": "xtrackers-msci-world-ucits-etf-1c",
+      "wkn": "A1XB5U",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI World Index",
+          "translations": {}
+        },
+        "issuer": "Xtrackers",
+        "replicationMethod": {
+          "originalValue": "Optimised",
+          "translations": {
+            "de": "Optimiert",
+            "en": "Optimised"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Xtrackers MSCI World UCITS ETF 1C",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 22205580000.0,
+        "changeToPrevDay": 0.41,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:30:21.52+01:00",
+        "lastPrice": 142.975,
+        "lastPriceIndicator": "R",
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.0019,
+        "tradingCurrency": "EUR",
+        "turnover": 6415628.29,
+        "xetraLiquidityMeasure": 3.66
+      },
+      "performance": {
+        "performance1Year": 17.873778803742933,
+        "performance3Month": 1.6169154228855762,
+        "performance3Year": 59.93802716065953,
+        "performance6Month": 4.6822375164738474,
+        "weeks52High": 144.935,
+        "weeks52Low": 117.245
+      }
+    },
+    {
+      "isin": "IE00BK5BQT80",
+      "slug": "vanguard-ftse-all-world-ucits-etf-usd-accumulating",
+      "wkn": "A2PKXG",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "FTSE All World Index",
+          "translations": {}
+        },
+        "issuer": "Vanguard",
+        "replicationMethod": {
+          "originalValue": "Optimised",
+          "translations": {
+            "de": "Optimiert",
+            "en": "Optimised"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Vanguard FTSE All-World UCITS ETF - (USD) Accumulating",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 59165010000.0,
+        "changeToPrevDay": 0.44,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:30:54.1+01:00",
+        "lastPrice": 170.02,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.0014,
+        "tradingCurrency": "EUR",
+        "turnover": 5062335.54,
+        "xetraLiquidityMeasure": 2.67
+      },
+      "performance": {
+        "performance1Year": 17.92204189207935,
+        "performance3Month": 0.31862166627331867,
+        "performance3Year": 59.853328318916894,
+        "performance6Month": 2.7683752417795047,
+        "weeks52High": 173.96,
+        "weeks52Low": 140.52
+      }
+    }
+  ],
+  "recordsFiltered": 10,
+  "recordsTotal": 10
+}

@@ -1,0 +1,274 @@
+{
+  "data": [
+    {
+      "isin": "LU0274209740",
+      "slug": "xtrackers-msci-japan-ucits-etf-1c",
+      "wkn": "DBX1MJ",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI Japan Index",
+          "translations": {}
+        },
+        "issuer": "Xtrackers",
+        "replicationMethod": {
+          "originalValue": "Full Replication",
+          "translations": {
+            "de": "Volle Replizierung",
+            "en": "Full replication"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Xtrackers MSCI Japan UCITS ETF 1C",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 5836190000.0,
+        "changeToPrevDay": 0.77,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:30:39.4+01:00",
+        "lastPrice": 105.62,
+        "lastPriceIndicator": "R",
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.0012,
+        "tradingCurrency": "EUR",
+        "turnover": 53158.55,
+        "xetraLiquidityMeasure": 14.5
+      },
+      "performance": {
+        "performance1Year": 23.15477717403979,
+        "performance3Month": -1.3404324879734737,
+        "performance3Year": 59.40716592713334,
+        "performance6Month": 0.504329622228567,
+        "weeks52High": 111.605,
+        "weeks52Low": 84.87
+      }
+    },
+    {
+      "isin": "IE00BHZPHZ28",
+      "slug": "ishares-msci-emu-esg-enhanced-ctb-ucits-etf-eur-dist",
+      "wkn": "A2PDNS",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "MSCI EMU ESG Enhanced Focus Index",
+          "translations": {}
+        },
+        "issuer": "iShares",
+        "replicationMethod": {
+          "originalValue": "Optimised",
+          "translations": {
+            "de": "Optimiert",
+            "en": "Optimised"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Distributing",
+          "translations": {
+            "de": "Ausschüttend",
+            "en": "Distributing"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "iShares MSCI EMU ESG Enhanced CTB UCITS ETF EUR (Dist)",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 380940000.0,
+        "changeToPrevDay": 0.25,
+        "currency": {
+          "originalValue": "EUR",
+          "translations": {
+            "others": "Euro"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:12:29.54+01:00",
+        "lastPrice": 8.797,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 8",
+        "totalExpenseRatio": 0.0012,
+        "tradingCurrency": "EUR",
+        "turnover": 54926.019,
+        "xetraLiquidityMeasure": 6.99
+      },
+      "performance": {
+        "performance1Year": 10.193907205130781,
+        "performance3Month": -1.5797364122530213,
+        "performance3Year": 47.136549140295735,
+        "performance6Month": -2.4776897067789987,
+        "weeks52High": 9.26,
+        "weeks52Low": 7.489
+      }
+    },
+    {
+      "isin": "IE00BG47KH54",
+      "slug": "vanguard-global-aggregate-bond-ucits-etf-eur-hedged-accumulating",
+      "wkn": "A2PJZJ",
+      "instrumentType": "ETF",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "Bloomberg Global Aggregate Float-Adjusted and Scaled Index",
+          "translations": {}
+        },
+        "issuer": "Vanguard",
+        "replicationMethod": {
+          "originalValue": "Optimised",
+          "translations": {
+            "de": "Optimiert",
+            "en": "Optimised"
+          }
+        },
+        "useOfProfits": {
+          "originalValue": "Accumulating",
+          "translations": {
+            "de": "Thesaurierend",
+            "en": "Accumulating"
+          }
+        }
+      },
+      "name": {
+        "originalValue": "Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 2432790000.0,
+        "changeToPrevDay": -0.03,
+        "currency": {
+          "originalValue": "EUR",
+          "translations": {
+            "others": "Euro"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:28:55.93+01:00",
+        "lastPrice": 23.514,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": "Art. 6",
+        "totalExpenseRatio": 0.0008,
+        "tradingCurrency": "EUR",
+        "turnover": 46005.745,
+        "xetraLiquidityMeasure": 12.91
+      },
+      "performance": {
+        "performance1Year": -0.9561518048944877,
+        "performance3Month": 0.9704568876674643,
+        "performance3Year": 2.551354180295699,
+        "performance6Month": -0.7973674218453363,
+        "weeks52High": 24.195,
+        "weeks52Low": 22.901
+      }
+    },
+    {
+      "isin": "DE000A2T5DZ1",
+      "slug": "xtrackers-ie-physical-gold-eur-hedged-etc-securities",
+      "wkn": "A2T5DZ",
+      "instrumentType": "ETC",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "Spot Price Gold (LBMA)",
+          "translations": {}
+        },
+        "issuer": "Xtrackers",
+        "replicationMethod": null,
+        "useOfProfits": null
+      },
+      "name": {
+        "originalValue": "Xtrackers IE Physical Gold EUR Hedged ETC Securities",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 933650000.0,
+        "changeToPrevDay": -0.23,
+        "currency": {
+          "originalValue": "EUR",
+          "translations": {
+            "others": "Euro"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:06:56.98+01:00",
+        "lastPrice": 43.602,
+        "lastPriceIndicator": "R",
+        "mic": "XETR",
+        "sfdr": null,
+        "totalExpenseRatio": 0.0024,
+        "tradingCurrency": "EUR",
+        "turnover": 54802.406,
+        "xetraLiquidityMeasure": 10.79
+      },
+      "performance": {
+        "performance1Year": -18.51616520276584,
+        "performance3Month": -17.027592768791628,
+        "performance3Year": 64.17651931621356,
+        "performance6Month": -13.247115001989657,
+        "weeks52High": 68.135,
+        "weeks52Low": 41.064
+      }
+    },
+    {
+      "isin": "DE000A4AER62",
+      "slug": "bitwise-core-bitcoin-etp",
+      "wkn": "A4AER6",
+      "instrumentType": "ETN",
+      "keyData": {
+        "benchmark": {
+          "originalValue": "CME CF Bitcoin Reference Rate",
+          "translations": {}
+        },
+        "issuer": "Bitwise",
+        "replicationMethod": null,
+        "useOfProfits": null
+      },
+      "name": {
+        "originalValue": "Bitwise Core Bitcoin ETP",
+        "translations": {}
+      },
+      "overview": {
+        "assetsUnderManagement": 139600000.0,
+        "changeToPrevDay": -0.01,
+        "currency": {
+          "originalValue": "USD",
+          "translations": {
+            "de": "US-Dollar",
+            "en": "U.S. dollar"
+          }
+        },
+        "dateTimeLastPrice": "2026-12-21T09:25:23.29+01:00",
+        "lastPrice": 4.2434,
+        "lastPriceIndicator": null,
+        "mic": "XETR",
+        "sfdr": null,
+        "totalExpenseRatio": 0.0005,
+        "tradingCurrency": "EUR",
+        "turnover": 54378.9807,
+        "xetraLiquidityMeasure": 13.47
+      },
+      "performance": {
+        "performance1Year": -43.76250745477436,
+        "performance3Month": -43.05689747718733,
+        "performance3Year": -28.72427983539094,
+        "performance6Month": -22.615118081517277,
+        "weeks52High": 8.33,
+        "weeks52Low": 3.967
+      }
+    }
+  ],
+  "recordsFiltered": 10,
+  "recordsTotal": 10
+}
