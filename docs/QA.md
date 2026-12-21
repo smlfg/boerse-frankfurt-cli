@@ -6,7 +6,7 @@
 - Aufruf: ausschließlich über `PATH=$PWD/scratch/pipx/bin:$PATH` (nicht aus `scratch/venv`)
 - Live nur lesend gegen `https://api.boerse-frankfurt.de`; Config/Home unter `scratch/qa/home`
 - Kein Login vorhanden (read-only, UX09 = SKIP); interaktiver Abbruch bei leerer Auswahl per EOF geprüft
-- Gesamt: 31 OK / 34 Prüfungen, 3 offene FAILs
+- Gesamt: 34 OK / 34 Prüfungen, 0 offene FAILs
 
 | Prüfung | Befehl | Erwartet | Ergebnis | Beleg (gekürzt) |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@
 | Land und weitere Indizes | `aktien --land US --limit 5 --json`, `aktien --index eurostoxx50 --limit 5 --json` | US-Werte bzw. EURO-STOXX-50-Titel | OK | US: NVIDIA, Micron, AMD, Amazon u. a. mit `US...`-ISINs; eurostoxx50: SAP, Siemens Energy, Siemens, Infineon, Rheinmetall |
 | Namensauflösung Varianten | `kennzahlen sap`, `kurs "sap se"`, `kurs 716460`, `aktien "Münchener"`, `kennzahlen "Münchener Rück"` | Groß/Klein egal, exakter Name, WKN und Umlaut-Schreibweise funktionieren | OK | `kennzahlen sap` -> SAP SE; `kurs 716460` -> SAP SE; `Münchener` -> Münchener Rück AG (DE0008430026) |
 | Mehrdeutige Namen | `kurs Siemens` (Pipe) und `kurs "MSCI World"` im TTY mit Eingabe `4` | Ohne TTY Exit 2 mit Kandidaten inkl. ISIN; im TTY nummerierte Auswahl funktioniert | OK | Pipe: Exit 2, `Kandidaten: 1) Siemens AG ... 2) Siemens Energy AG ... 3) Siemens Healthineers AG ...`; TTY Auswahl 4 -> `iShares Core MSCI World UCITS ETF (IE00B4L5Y983)`, Exit 0 |
-| Umlaut-Transliteration | `aktien "Muenchener"`, `aktien "Muenchener Rueck"`, `aktien "Deutsche Boerse"` | ASCII-Tippvarianten finden `Münchener Rück AG` bzw. `Deutsche Börse AG` (Umlaute egal) | FAIL | `aktien "Muenchener"` -> `{"anzahl": 0}`; `aktien "Deutsche Boerse"` -> nur `DEUTSCHE BOERSE ADR 1/10` statt `Deutsche Börse AG`; mit Umlaut `aktien "Deutsche Börse"` -> `DE0005810055 Deutsche Börse AG` |
+| Umlaut-Transliteration | `aktien "Muenchener"`, `aktien "Muenchener Rueck"`, `aktien "Deutsche Boerse"` | ASCII-Tippvarianten finden `Münchener Rück AG` bzw. `Deutsche Börse AG` (Umlaute egal) | OK (nach Fix f16063c) | Live nach Fix: `Muenchener` und `Muenchener Rueck` -> je `anzahl 1`, `Münchener Rück AG` (`DE0008430026`); `Deutsche Boerse` -> `anzahl 2`, zuerst `Deutsche Börse AG` (`DE0005810055`) |
 | Leere Treffer | `aktien zzzzzzzz`, `etf zzzzzzzz` (Pipe, JSON) und `aktien zzzzzzzz` im TTY | Exit 0, `anzahl 0`, TTY `Keine Aktien gefunden.` | OK | `{"anzahl": 0, "treffer": []}`, Exit 0; TTY: `Keine Aktien gefunden.` |
 | Netzfehler | `BOERSE_FRANKFURT_BASE_URL=http://127.0.0.1:1 boerse-frankfurt aktien --index dax --limit 1` (Pipe und TTY) | Exit 3, Meldung mit nächstem Schritt, kein Traceback | OK | `Netzwerk-/Verbindungsfehler: [Errno 111] Connection refused` + `Naechster Schritt: Pruefe die Verbindung und BOERSE_FRANKFURT_BASE_URL ...`, Exit 3; JSON-Fehlerobjekt valide auf stdout |
 | Ungültige Optionen | `aktien --limit 0`, `aktien --index foo`, `kurs SAP --boerse FOO`, `etf --max-ter -1`, `etf --ausschuettung foo` | Exit 2 mit erlaubten Werten als nächstem Schritt | OK | Alle 5 Exit 2; z. B. `Ungueltiger Wert fuer --index: 'foo'. Erlaubt: dax, mdax, sdax, tecdax, eurostoxx50.` |
@@ -40,13 +40,14 @@
 | Config | `config show`, `config set --boerse XFRA --limit 7`, `stat`, `config reset` | Speichert XFRA/7, Datei 0600, Reset idempotent | OK | `{"boerse": "XFRA", "limit": 7, "watch_anzahl": 0}`, Rechte `600`, Reset -> `{"zurueckgesetzt": true, "boerse": "XETR", "limit": 20}` |
 | Watch | `watch add DE0007164600 --schwelle-prozent 2 --boerse XETR`, `list`, `check`, `remove` (2x) | Anlegen/Listen/Check ohne Änderung/Entfernen idempotent | OK | `check`: `{"anzahl": 0, "geprueft": 1, "treffer": []}`; `remove` 1x `entfernt: true`, 2x `entfernt: false`, jeweils Exit 0 |
 | Kennzahlen Aktie und unbekannte ISIN | `kennzahlen SAP`, `kennzahlen "Münchener Rück"`, `kennzahlen DE0000000000` | Aktienwerte plausibel; unbekannte ISIN Exit 1 mit Hinweis | OK | SAP/Münchener Rück vollständige Werte; unbekannte ISIN `HTTP 500` -> Exit 1 mit `Nutze boerse-frankfurt aktien ... oder boerse-frankfurt kurs <ISIN>` |
-| Kennzahlen Nicht-Aktie | `kennzahlen IE00B4L5Y983`, `kennzahlen "iShares Core MSCI World"` | Exit 1 mit Hinweis auf `aktien`/`kurs` (laut INTERFACE) | FAIL | Beide Exit 0; TTY zeigt `IE00B4L5Y983 (IE00B4L5Y983)` bzw. `iShares Core MSCI World UCITS ETF (IE00B4L5Y983)` mit `Dividende: - \| Rendite: -`, `KGV: - \| Marktkapitalisierung: -` und Beta/Performance |
+| Kennzahlen Nicht-Aktie | `kennzahlen IE00B4L5Y983`, `kennzahlen "iShares Core MSCI World"` | Exit 1 mit Hinweis auf `aktien`/`kurs` (laut INTERFACE) | OK (nach Fix 08b0042) | TTY live nach Fix: beide `COMMAND_EXIT_CODE="1"`, `Fehler: nicht gefunden: Fuer ... liegen keine Fundamentaldaten vor (vermutlich kein Aktienwert).` und `Naechster Schritt: Nutze boerse-frankfurt aktien ... oder boerse-frankfurt kurs <ISIN>` |
 | Kurs Börse XFRA | `kurs DE0007164600 --boerse XFRA` | XFRA-Quote, Text, Exit 0 | OK | `SAP SE (DE0007164600) \| Börse XFRA ...`, `Letzter Kurs: 189,12 EUR (+0,97 % / +1,82 EUR)` |
-| Kurs einseitige Quote | `kurs "Münchener Rück"` (live XETR) | Spread plausibel bzw. bei fehlendem Brief `-`/0 | FAIL | `Geld 581,00 x 591 \| Brief 0,00 x 0 \| Spread -581,00 EUR (0,00 %)`; Rohantwort `askLimit: 0`, `spreadAbsolute: -581`; Anzeige `Spread -581,00 EUR` ist inhaltlich unplausibel |
-| Tracebacks und Tests | alle QA-Logs auf `Traceback` prüfen; `scratch/venv/bin/pytest -q` | Keine Tracebacks, Suite grün | OK | Kein `Traceback` in `scratch/qa/*.log`; `118 passed in 83.44s` |
+| Kurs einseitige Quote | `kurs "Münchener Rück"` (live XETR) | Spread plausibel bzw. bei fehlendem Brief `-`/0 | OK (nach Fix bb5e857) | TTY live nach Fix: `Geld 0,00 x 0 \| Brief 0,00 x 0 \| Spread -`, Exit 0; keine negative Spread-Anzeige |
+| Tracebacks und Tests | alle QA-Logs auf `Traceback` prüfen; `scratch/venv/bin/pytest -q` | Keine Tracebacks, Suite grün | OK | Kein `Traceback` in `scratch/qa/*.log`; `122 passed in 85.70s` (S6) |
 
-## Offene FAILs
+## Nachprüfung der behobenen Befunde (S6, 21.12.2026)
 
-1. Umlaut-Transliteration bei der Namenssuche: ASCII-Tippvarianten (`Muenchener`, `Muenchener Rueck`, `Deutsche Boerse`) finden die deutschen Titel nicht (`Münchener Rück AG`, `Deutsche Börse AG`); `Deutsche Boerse` liefert nur einen ADR-Treffer. Erwartet laut AGENTS-Regel „Umlaute egal“ und QA-Vorgabe „Tippvarianten/Umlauten“.
-2. `kennzahlen` akzeptiert Nicht-Aktien (z. B. ETF `IE00B4L5Y983` oder Name `iShares Core MSCI World`) mit Exit 0 und überwiegend `-`-Werten. Laut INTERFACE.md muss eine Nicht-Aktie mit Exit 1 und Hinweis auf `boerse-frankfurt aktien` / `kurs` enden. Ursache: `ApiClient.key_data` prüft nur Dividend/KGV/Marktkapitalisierung/Beta; bei ETFs ist `beta250` gesetzt, obwohl alle Aktien-Kennzahlen `null` sind.
-3. `kurs` zeigt bei einseitiger Orderbuch-Quote einen negativen Spread (`Spread -581,00 EUR` bei `Geld 581`, `Brief 0`, `spreadAbsolute: -581` der Quelle). Die Ausgabe ist für Menschen inhaltlich falsch/unplausibel; bei fehlender Gegenseite sollte der Spread als `-` oder `0,00 EUR` erscheinen.
+- Umlaut-Transliteration: behoben in `f16063c`; Live-Befehle erneut ausgeführt (`scratch/qa/s6-umlaut-*.json`), `Muenchener`/`Muenchener Rueck` finden `Münchener Rück AG`, `Deutsche Boerse` findet `Deutsche Börse AG` (zuerst; zusätzlich ADR).
+- `kennzahlen` für Nicht-Aktien: behoben in `08b0042`; Live-Befehle erneut im TTY ausgeführt (`scratch/qa/s6-kennzahlen-etf-*.log`), beide Exit 1 mit Hinweis auf `boerse-frankfurt aktien` / `kurs`.
+- Einseitige Quote: behoben in `bb5e857`; Live-Befehl erneut im TTY ausgeführt (`scratch/qa/s6-kurs-muenchner.log`), `Spread -` statt negativem Spread.
+- Offene FAILs: 0.
