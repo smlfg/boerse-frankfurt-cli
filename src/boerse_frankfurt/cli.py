@@ -132,7 +132,7 @@ def _add_etf(sub) -> None:
         "--max-ter",
         metavar="PCT",
         type=float,
-        help="Maximale TER in Prozent (>= 0), z. B. 0.25 für 0,25 %",
+        help="Maximale TER in Prozent (>= 0), z. B. 0.25 für 0,25 %%",
     )
     p.add_argument(
         "--sort",
