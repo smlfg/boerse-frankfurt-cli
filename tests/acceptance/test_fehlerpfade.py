@@ -110,3 +110,48 @@ def test_kennzahlen_nicht_aktie_ist_fehler():
     assert "nicht gefunden" in str(obj.get("fehler", "")).lower(), obj
     assert "aktien" in str(obj.get("naechster_schritt", "")).lower(), obj
     assert obj.get("naechster_schritt"), obj
+
+
+def test_kurs_einseitige_quote_ohne_negativen_spread():
+    quote = {
+        "isin": "DE0008430026",
+        "lastPrice": 581.0,
+        "bidLimit": 581.0,
+        "bidSize": 591,
+        "askLimit": 0.0,
+        "askSize": 0,
+        "spreadAbsolute": -581.0,
+        "spreadRelative": 0.0,
+        "changeToPrevDayAbsolute": 0.0,
+        "changeToPrevDayInPercent": 0.0,
+        "instrumentStatus": "Active",
+        "tradingStatus": "Continuous Trading",
+    }
+    perf = {
+        "months1": {"changeInPercent": 1.0},
+        "years1": {"changeInPercent": 2.0},
+    }
+
+    def respond(rec):
+        if rec["path"] == "/v1/data/quote_box/single":
+            return 200, "application/json", quote
+        if rec["path"] == "/v1/data/performance":
+            return 200, "application/json", perf
+        return None
+
+    with LocalServer(respond) as server:
+        result_json = run_cli_tty(
+            ["kurs", "DE0008430026", "--json"], server.base_url
+        )
+        result_tty = run_cli_tty(
+            ["kurs", "DE0008430026"], server.base_url
+        )
+    assert result_json.returncode == 0, result_json.output
+    obj = parse_single_json(result_json)
+    assert obj["spread"] is None, obj
+    assert obj["spread_prozent"] is None, obj
+    assert "Traceback (most recent call last)" not in result_tty.output
+    assert result_tty.returncode == 0, result_tty.output
+    text = strip_ansi(result_tty.output)
+    assert "Spread -" in text, text
+    assert "-581" not in text, text

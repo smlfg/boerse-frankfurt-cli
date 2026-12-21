@@ -634,6 +634,30 @@ def _resolve_value(
     )
 
 
+def _quote_spread(quote: dict[str, Any]) -> tuple[float | None, float | None]:
+    bid = quote.get("bidLimit")
+    ask = quote.get("askLimit")
+    has_bid = _is_number(bid) and float(bid) > 0
+    has_ask = _is_number(ask) and float(ask) > 0
+    if not (has_bid and has_ask):
+        return None, None
+    raw = quote.get("spreadAbsolute")
+    if _is_number(raw) and float(raw) >= 0:
+        spread = round(float(raw), 4)
+    else:
+        diff = float(ask) - float(bid)
+        spread = round(diff, 4) if diff >= 0 else None
+    raw_pct = quote.get("spreadRelative")
+    if _is_number(raw_pct) and float(raw_pct) >= 0:
+        spread_pct = round(float(raw_pct), 2)
+    elif spread is not None:
+        mid = (float(bid) + float(ask)) / 2.0
+        spread_pct = round(spread / mid * 100.0, 2) if mid > 0 else None
+    else:
+        spread_pct = None
+    return spread, spread_pct
+
+
 def cmd_kurs(args: argparse.Namespace, json_mode: bool) -> int:
     settings = load_settings()
     boerse = _validate_boerse(args.boerse, settings)
@@ -645,6 +669,7 @@ def cmd_kurs(args: argparse.Namespace, json_mode: bool) -> int:
     quote = client.quote(isin, boerse)
     perf = client.performance(isin, boerse)
     perf_map = performance_values(perf, [("1M", "months1"), ("1J", "years1")])
+    spread, spread_pct = _quote_spread(quote)
     payload = {
         "isin": quote.get("isin") or isin,
         "name": name,
@@ -658,12 +683,8 @@ def cmd_kurs(args: argparse.Namespace, json_mode: bool) -> int:
         "geld_stueck": quote.get("bidSize"),
         "brief": quote.get("askLimit"),
         "brief_stueck": quote.get("askSize"),
-        "spread": quote.get("spreadAbsolute"),
-        "spread_prozent": (
-            round(float(quote["spreadRelative"]), 2)
-            if _is_number(quote.get("spreadRelative"))
-            else None
-        ),
+        "spread": spread,
+        "spread_prozent": spread_pct,
         "handelsstatus": quote.get("tradingStatus"),
         "instrument_status": quote.get("instrumentStatus"),
         "performance": perf_map,
@@ -679,11 +700,16 @@ def cmd_kurs(args: argparse.Namespace, json_mode: bool) -> int:
             f"({_fmt_percent(payload['aenderung_prozent'], sign=True)} / "
             f"{_comma(payload['aenderung_absolut'], sign=True)} {currency})"
         )
+        spread_text = (
+            f"Spread {_fmt_price(payload['spread'], currency)} "
+            f"({_fmt_percent(payload['spread_prozent'], sign=False)})"
+            if _is_number(payload["spread"])
+            else "Spread -"
+        )
         print(
             f"Geld {_comma(payload['geld'])} x {_fmt_int(payload['geld_stueck'])} | "
             f"Brief {_comma(payload['brief'])} x {_fmt_int(payload['brief_stueck'])} | "
-            f"Spread {_fmt_price(payload['spread'], currency)} "
-            f"({_fmt_percent(payload['spread_prozent'], sign=False)})"
+            f"{spread_text}"
         )
         print(
             f"Performance 1M: {_fmt_percent(payload['performance'].get('1M'), sign=True)} | "
