@@ -73,3 +73,40 @@ def test_fehler_mit_json_auf_stdout(form):
     assert "nicht gefunden" in str(obj.get("fehler", "")).lower(), obj
     assert obj.get("naechster_schritt"), obj
     assert obj.get("anzahl") != 0, obj
+
+
+def test_kennzahlen_nicht_aktie_ist_fehler():
+    etf_key_data = {
+        "isin": "IE00B4L5Y983",
+        "dividendPerShare": None,
+        "dividendYield": None,
+        "priceEarningsRatio": None,
+        "marketCapitalization": None,
+        "beta250": 0.57,
+        "volatility250": 0.1311,
+    }
+    perf = {
+        "months1": {"changeInPercent": 6.43},
+        "months3": {"changeInPercent": 1.58},
+        "months6": {"changeInPercent": 4.65},
+        "years1": {"changeInPercent": 17.71},
+        "years2": {"changeInPercent": 25.29},
+        "years3": {"changeInPercent": 59.77},
+    }
+
+    def respond(rec):
+        if rec["path"] == "/v1/data/equity_key_data":
+            return 200, "application/json", etf_key_data
+        if rec["path"] == "/v1/data/performance":
+            return 200, "application/json", perf
+        return None
+
+    with LocalServer(respond) as server:
+        result = run_cli_tty(
+            ["kennzahlen", "IE00B4L5Y983", "--json"], server.base_url
+        )
+    assert result.returncode == 1, result.output
+    obj = parse_single_json(result)
+    assert "nicht gefunden" in str(obj.get("fehler", "")).lower(), obj
+    assert "aktien" in str(obj.get("naechster_schritt", "")).lower(), obj
+    assert obj.get("naechster_schritt"), obj

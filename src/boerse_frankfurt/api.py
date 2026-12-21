@@ -243,7 +243,6 @@ class ApiClient:
             payload.get("dividendYield"),
             payload.get("priceEarningsRatio"),
             payload.get("marketCapitalization"),
-            payload.get("beta250"),
         )
         if all(value is None for value in fields):
             raise NotFoundError(
