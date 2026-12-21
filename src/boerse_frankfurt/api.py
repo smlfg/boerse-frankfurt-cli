@@ -77,6 +77,19 @@ def _is_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def fold_search(text: str) -> str:
+    """Normalisiert Suchtext inkl. deutscher Umlaut-Tippvarianten (ae/oe/ue/ss)."""
+    folded = str(text).casefold()
+    for source, target in (
+        ("ä", "ae"),
+        ("ö", "oe"),
+        ("ü", "ue"),
+        ("ß", "ss"),
+    ):
+        folded = folded.replace(source, target)
+    return folded
+
+
 def normalize_base_url(raw: str | None) -> str:
     if raw is None:
         env_value = os.environ.get(BASE_URL_ENV)
@@ -354,7 +367,7 @@ class ApiClient:
             network_errors = [exc for exc in errors if exc.code == 3]
             raise (network_errors[0] if network_errors else errors[0])
 
-        q = query.strip().casefold()
+        q = fold_search(query.strip())
         unique: dict[str, dict[str, Any]] = {}
         for cand in candidates:
             key = cand["isin"] or cand["name"]
@@ -363,7 +376,7 @@ class ApiClient:
         exact = [
             cand
             for cand in values
-            if cand["name"].casefold() == q
+            if fold_search(cand["name"]) == q
             or cand["isin"].casefold() == q
             or cand["wkn"].casefold() == q
         ]
@@ -376,13 +389,13 @@ class ApiClient:
         matches = [
             cand
             for cand in values
-            if q in cand["name"].casefold()
+            if q in fold_search(cand["name"])
             or q in cand["isin"].casefold()
             or q in cand["wkn"].casefold()
         ]
 
         def rank(cand: dict[str, Any]) -> tuple[int, int, str]:
-            name = cand["name"].casefold()
+            name = fold_search(cand["name"])
             if name.startswith(q):
                 prio = 0
             elif any(word.startswith(q) for word in name.replace("-", " ").split()):

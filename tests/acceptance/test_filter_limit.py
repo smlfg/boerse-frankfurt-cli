@@ -81,6 +81,19 @@ def test_aktien_min_dividende_filter_vor_limit_ueber_seiten():
         assert_page2_loaded(server)
 
 
+def test_aktien_transliteration_findet_umlaut_titel():
+    with paged_server("equity") as server:
+        result = run_cli(
+            ["aktien", "Muenchener Rueck", "--index", "dax", "--limit", "5", "--json"],
+            server.base_url,
+        )
+    assert result.returncode == 0, result.output
+    obj = parse_single_json(result)
+    assert obj["anzahl"] == 1, obj
+    assert obj["treffer"][0]["isin"] == "DE0008430026"
+    assert obj["treffer"][0]["name"] == "Münchener Rück AG"
+
+
 def test_aktien_ohne_filter_limit_groesser_als_seite():
     with paged_server("equity") as server:
         result = run_cli(

@@ -23,6 +23,7 @@ from .api import (
     _name_of,
     equity_record,
     etp_record,
+    fold_search,
     normalize_use_of_profits,
     performance_values,
 )
@@ -372,12 +373,12 @@ def cmd_aktien(args: argparse.Namespace, json_mode: bool) -> int:
         if not index and not land:
             base_body["countries"] = ["DE"]
 
-    q_fold = query.casefold()
+    q_fold = fold_search(query)
 
     def predicate(item: dict[str, Any]) -> bool:
         _, keydata, overview = _equity_parts(item)
         if query and not isin_query:
-            name = _name_of(item).casefold()
+            name = fold_search(_name_of(item))
             isin = str(item.get("isin") or "").casefold()
             wkn = str(item.get("wkn") or "").casefold()
             if not (q_fold in name or q_fold in isin or q_fold in wkn):
@@ -453,7 +454,7 @@ def cmd_etf(args: argparse.Namespace, json_mode: bool) -> int:
     )
     anbieter = args.anbieter.strip().casefold() if args.anbieter and args.anbieter.strip() else None
     query = (args.suche or "").strip()
-    q_fold = query.casefold()
+    q_fold = fold_search(query)
 
     base_body: dict[str, Any] = {
         "lang": "de",
@@ -464,7 +465,7 @@ def cmd_etf(args: argparse.Namespace, json_mode: bool) -> int:
     def predicate(item: dict[str, Any]) -> bool:
         _, keydata, overview = _etp_parts(item)
         if query:
-            name = _name_of(item).casefold()
+            name = fold_search(_name_of(item))
             isin = str(item.get("isin") or "").casefold()
             wkn = str(item.get("wkn") or "").casefold()
             if not (q_fold in name or q_fold in isin or q_fold in wkn):

@@ -12,6 +12,7 @@ from boerse_frankfurt.api import (
     _is_number,
     equity_record,
     etp_record,
+    fold_search,
     normalize_base_url,
     normalize_use_of_profits,
     performance_values,
@@ -126,3 +127,11 @@ def test_client_uses_env_base_url(monkeypatch):
     monkeypatch.setenv(BASE_URL_ENV, "http://127.0.0.1:9/base/")
     client = ApiClient()
     assert client.base_url == "http://127.0.0.1:9/base"
+
+
+def test_fold_search_transliterates_german_umlauts():
+    assert fold_search("Münchener Rück") == "muenchener rueck"
+    assert fold_search("Muenchener Rueck") == "muenchener rueck"
+    assert fold_search("Deutsche Börse") == "deutsche boerse"
+    assert fold_search("Deutsche Boerse") == "deutsche boerse"
+    assert fold_search("Straße") == "strasse"
