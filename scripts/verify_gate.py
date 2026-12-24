@@ -112,6 +112,10 @@ def sanitized_base_env() -> dict[str, str]:
         env.pop(key, None)
     env.pop("PYTHONHOME", None)
     env.pop("BOERSE_FRANKFURT_BASE_URL", None)
+    # Inherited pytest flags such as --collect-only would make required layers
+    # exit 0 without executing tests.
+    env.pop("PYTEST_ADDOPTS", None)
+    env.pop("PYTEST_PLUGINS", None)
     return env
 
 

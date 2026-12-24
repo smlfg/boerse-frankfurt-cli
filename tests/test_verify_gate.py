@@ -183,6 +183,24 @@ def test_negative_require_clean_fails_on_dirty_worktree(tmp_path: Path) -> None:
     assert payload["code_identity"]["verdict"] == "FAIL"
 
 
+def test_pytest_addopts_cannot_skip_required_tests(tmp_path: Path) -> None:
+    gate = load_gate_module()
+    env_probe = gate.sanitized_base_env()
+    assert "PYTEST_ADDOPTS" not in env_probe
+
+    repo, env = materialize_clean_repo(tmp_path)
+    env = dict(env)
+    env["PYTEST_ADDOPTS"] = "--collect-only"
+    proc, payload = run_gate(repo, env)
+    assert proc.returncode == 0, proc.stderr + proc.stdout
+    assert payload["overall_verdict"] == "PASS"
+    unit_out = payload["unit_tests"].get("stdout_tail", "")
+    accept_out = payload["acceptance_tests"].get("stdout_tail", "")
+    assert "passed" in unit_out, unit_out
+    assert "passed" in accept_out, accept_out
+    assert "collected" not in unit_out.lower() or "passed" in unit_out
+
+
 def test_unknown_required_check_never_passes() -> None:
     gate = load_gate_module()
     checks = {
@@ -259,3 +277,41 @@ def test_pre_push_hook_blocks_fail_and_allows_pass(tmp_path: Path) -> None:
     )
     local = run_git(repo, env, "rev-parse", "HEAD")
     assert pushed.stdout.strip() == local.stdout.strip()
+
+
+def test_pre_push_hook_blocks_non_head_commit(tmp_path: Path) -> None:
+    home = tmp_path / "home"
+    home.mkdir()
+    repo = tmp_path / "repo"
+    remote = tmp_path / "remote.git"
+    copy_worktree(repo)
+    env = isolated_env(home)
+    init_clean_repo(repo, env)
+    subprocess.run(
+        ["git", "init", "--bare", "-b", "main", str(remote)],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=True,
+    )
+    run_git(repo, env, "remote", "add", "origin", str(remote))
+    run_git(repo, env, "config", "core.hooksPath", ".githooks")
+
+    run_git(repo, env, "checkout", "-b", "other")
+    (repo / "other.txt").write_text("other branch\n", encoding="utf-8")
+    run_git(repo, env, "add", "other.txt")
+    run_git(repo, env, "commit", "-m", "other branch commit")
+    run_git(repo, env, "checkout", "main")
+
+    blocked = run_git(repo, env, "push", "origin", "other:main", check=False)
+    assert blocked.returncode != 0, blocked.stdout + blocked.stderr
+    combined = blocked.stdout + blocked.stderr
+    assert "not HEAD" in combined
+    remote_refs = subprocess.run(
+        ["git", "-C", str(remote), "show-ref"],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
+    assert remote_refs.stdout.strip() == ""
