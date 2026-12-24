@@ -1,0 +1,24 @@
+#!/bin/sh
+# Fail-closed pre-push: refuse the push unless the offline verify gate PASSes.
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+if [ -x "$root/.venv/bin/python" ]; then
+  python="$root/.venv/bin/python"
+elif [ -x "$root/venv/bin/python" ]; then
+  python="$root/venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+  python=python3
+elif command -v python >/dev/null 2>&1; then
+  python=python
+else
+  echo "pre-push: no Python interpreter found; push blocked." >&2
+  exit 1
+fi
+
+if ! "$python" "$root/scripts/verify_gate.py" --require-clean; then
+  echo "pre-push: verify_gate.py failed; push blocked." >&2
+  exit 1
+fi
