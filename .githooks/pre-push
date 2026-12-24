@@ -1,0 +1,50 @@
+#!/bin/sh
+# Fail-closed pre-push: refuse the push unless the offline verify gate PASSes
+# on the commit that is actually being pushed.
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+if [ -x "$root/.venv/bin/python" ]; then
+  python="$root/.venv/bin/python"
+elif [ -x "$root/venv/bin/python" ]; then
+  python="$root/venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+  python=python3
+elif command -v python >/dev/null 2>&1; then
+  python=python
+else
+  echo "pre-push: no Python interpreter found; push blocked." >&2
+  exit 1
+fi
+
+head=$(git rev-parse HEAD)
+zero='0000000000000000000000000000000000000000'
+needs_gate=0
+
+# pre-push stdin: <local ref> <local sha> <remote ref> <remote sha>
+while read -r local_ref local_sha remote_ref remote_sha
+do
+  [ -n "${local_sha:-}" ] || continue
+  case "$local_sha" in
+    "$zero"|0000000000000000000000000000000000000000000000000000000000000000)
+      continue
+      ;;
+  esac
+  peeled=$(git rev-parse --verify "$local_sha^{commit}")
+  if [ "$peeled" != "$head" ]; then
+    echo "pre-push: pushed commit $peeled is not HEAD $head; push blocked." >&2
+    exit 1
+  fi
+  needs_gate=1
+done
+
+if [ "$needs_gate" -eq 0 ]; then
+  exit 0
+fi
+
+if ! "$python" "$root/scripts/verify_gate.py" --require-clean; then
+  echo "pre-push: verify_gate.py failed; push blocked." >&2
+  exit 1
+fi
